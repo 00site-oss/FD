@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlyDollar - Welcome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #0a0a0f;
+      --bg-app: #12131a;
+      --bg-card: #191b24;
+      --border-card: #282b38;
+      --gold-light: #f5d078;
+      --gold-main: #d9b061;
+      --gold-dark: #b68d40;
+      --text-white: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-nav: #a1a1aa;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-outer);
+      color: var(--text-white);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .app-frame {
+      width: 100%;
+      max-width: 1400px;
+      min-height: calc(100vh - 32px);
+      background: radial-gradient(circle at 50% 35%, #1b1c26 0%, #101118 70%);
+      border: 2.5px solid #c9a455;
+      border-radius: 26px;
+      box-shadow: 0 0 40px rgba(201, 164, 85, 0.12), inset 0 0 30px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(16, 17, 24, 0.75);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .logo-text {
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-text .fly {
+      color: #ffffff;
+    }
+
+    .logo-text .dollar {
+      color: var(--gold-main);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-nav);
+      font-size: 16px;
+      font-weight: 500;
+      padding: 8px 4px;
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-links a.active {
+      color: var(--gold-main);
+      font-weight: 600;
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      bottom: -20px;
+      height: 3px;
+      background: var(--gold-main);
+      border-radius: 4px 4px 0 0;
+      box-shadow: 0 0 10px rgba(217, 176, 97, 0.6);
+    }
+
+    .user-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .balance-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #181a22;
+      border: 1px solid #2c2f3d;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-white);
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .balance-pill:hover {
+      border-color: var(--gold-dark);
+    }
+
+    .balance-pill .icon {
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      stroke-width: 2.2;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--gold-main);
+      color: #12131a;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .profile-name {
+      font-size: 15px;
+      color: #d4d4d8;
+      font-weight: 500;
+    }
+
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px 60px;
+      text-align: center;
+    }
+
+    .welcome-sub {
+      color: var(--gold-main);
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero-logo-text {
+      font-size: 56px;
+      font-weight: 500;
+      letter-spacing: -1.5px;
+      line-height: 1;
+    }
+
+    .hero-logo-text .fly {
+      color: #ffffff;
+    }
+
+    .hero-logo-text .dollar {
+      color: var(--gold-main);
+      font-weight: 600;
+    }
+
+    .tagline {
+      color: var(--text-muted);
+      font-size: 18px;
+      font-weight: 400;
+      margin-bottom: 36px;
+      max-width: 600px;
+    }
+
+    .cta-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 72px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 26px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-decoration: none;
+    }
+
+    .btn .icon {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #ecc974 0%, #cfa552 100%);
+      color: #14151c;
+      border: none;
+      box-shadow: 0 0 28px rgba(217, 176, 97, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 36px rgba(217, 176, 97, 0.55);
+      filter: brightness(1.05);
+    }
+
+    .btn-outline {
+      background: rgba(217, 176, 97, 0.04);
+      color: var(--gold-main);
+      border: 1px solid rgba(217, 176, 97, 0.55);
+    }
+
+    .btn-outline:hover {
+      background: rgba(217, 176, 97, 0.12);
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      width: 100%;
+      max-width: 1060px;
+    }
+
+    .feature-card {
+      background: linear-gradient(180deg, #1b1d27 0%, #171821 100%);
+      border: 1px solid var(--border-card);
+      border-radius: 14px;
+      padding: 24px 26px;
+      text-align: left;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(217, 176, 97, 0.45);
+      transform: translateY(-3px);
+    }
+
+    .feature-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .feature-icon {
+      color: var(--gold-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feature-icon .icon {
+      width: 22px;
+      height: 22px;
+      stroke-width: 1.9;
+    }
+
+    .feature-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .feature-desc {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+      }
+      .hero-logo-text {
+        font-size: 40px;
+      }
+      .welcome-sub {
+        font-size: 22px;
+      }
+      .cta-group {
+        margin-bottom: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-frame">
+    <header class="navbar">
+      <a href="#" class="logo" aria-label="FlyDollar Home">
+        <img src="logo.png" alt="FlyDollar" style="height: 38px; width: auto;" />
+        <span class="logo-text">
+          
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">Send</a></li>
+        <li><a href="#">Cards</a></li>
+        <li><a href="#">Help</a></li>
+      </ul>
+
+      <div class="user-controls">
+        <div class="balance-pill">
+          <span>$ 0.0</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+        <div class="profile">
+          <div class="avatar">D</div>
+          <span class="profile-name">demo</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="hero">
+      <p class="welcome-sub">Welcome to</p>
+
+      <div class="hero-logo">
+        <img src="logo.png" alt="FlyDollar" style="height: 68px; width: auto;" />
+        <span class="hero-logo-text">
+          
+        </span>
+      </div>
+
+      <p class="tagline">
+        Complete simple tasks, track your balance, and cash out anytime.
+      </p>
+
+      <div class="cta-group">
+        <a href="#" class="btn btn-primary">
+          Get Started
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 11l18-8-8 18-2-8z" />
+          </svg>
+        </a>
+        <a href="#" class="btn btn-outline">Explore Rewards</a>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-header">
+            <span class="feature-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+              </svg>
+            </span>
+            <h3 class="feature-title">Quick Tasks</h3>
+          </div>
+          <p class="feature-desc">
+            Earn rewards by taking quizzes and completing fast daily offers.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <span class="feature-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7L12 17.8 5.7 21l2.3-7-6-4.6h7.6z" />
+              </svg>
+            </span>
+            <h3 class="feature-title">Instant Balance</h3>
+          </div>
+          <p class="feature-desc">
+            Watch your earnings grow in real-time with transparent tracking.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-header">
+            <span class="feature-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 5h18v14H3zM3 10h18" />
+              </svg>
+            </span>
+            <h3 class="feature-title">Easy Cash Out</h3>
+          </div>
+          <p class="feature-desc">
+            Withdraw your funds quickly once you reach the minimum.
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
