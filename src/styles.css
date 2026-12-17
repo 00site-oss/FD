@@ -13,7 +13,7 @@ body { margin: 0; }
 .top-bar button, footer button, .new-here button { text-decoration: underline; color: var(--gold); }
 .site-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 0 14px; border-bottom: 2px solid var(--gold-dark); }
 .brand { display: flex; align-items: center; color: var(--text); font-size: 37px; line-height: 1; text-decoration: none; letter-spacing: -1.5px; font-weight: 400; }
-.brand svg { width: 76px; height: 47px; margin-right: 3px; }
+.brand img { display: block; width: 280px; max-width: 100%; height: auto; }
 .gold { color: var(--gold); }
 .main-nav { display: flex; gap: 7px; }
 .nav-button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 77px; height: 54px; background: linear-gradient(oklch(.41 .105 10), var(--inset)); border: 1px solid oklch(.47 .065 12); border-radius: 7px; box-shadow: inset 0 1px 2px oklch(1 0 0 / .16), 0 3px 5px oklch(0 0 0 / .25); color: var(--gold); }
@@ -83,7 +83,7 @@ footer p { margin: 0; }
 .top-bar .site-width { min-height: 27px; }
 .site-header { justify-content: center; padding: 19px 0 18px; }
 .brand { font-size: 37px; }
-.brand svg { width: 68px; height: 45px; }
+.brand img { width: 310px; }
 .main-nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; padding: 6px 6px max(6px, env(safe-area-inset-bottom)); gap: 5px; background: var(--page); border-top: 1px solid var(--gold-dark); }
 .nav-button { width: 25%; height: 56px; gap: 6px; }
 .nav-button span { font-size: 11px; }

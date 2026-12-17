@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Home, CircleDollarSign, Gift, Wallet, ClipboardList, PlaySquare, Gamepad2, Check, X } from 'lucide-react';
+import logoUrl from './assets/flydollar-logo.jpeg';
 
 const ways = [
   { title: 'Surveys', text: 'Share your opinion and earn points for every survey.', icon: ClipboardList },
@@ -20,7 +21,7 @@ export function FlyDollar() {
   return <div className="fly-app">
     <div className="top-bar"><div className="site-width flex items-center justify-between gap-3"><span>Welcome, guest! Earn cash from home.</span><div className="whitespace-nowrap"><button onClick={() => document.getElementById('username')?.focus()}>Log in</button><span className="mx-2">|</span><button onClick={() => { setNotice(''); setModal('Create a free account'); }}>Register</button></div></div></div>
     <div className="site-width">
-      <header className="site-header"><a href="#" className="brand" aria-label="FlyDollar home" onClick={() => setActive('Home')}><svg viewBox="0 0 70 44" aria-hidden="true"><path d="M3 5h34a17 17 0 0 1 0 34H3M3 14h24M3 29h24M16 5v9M16 29v10" fill="none" stroke="currentColor" strokeWidth="3"/><path d="M24 12h13a10 10 0 0 1 0 20H24Z" fill="none" stroke="var(--gold)" strokeWidth="3"/></svg><span>Fly<span className="gold">Dollar</span></span></a>
+      <header className="site-header"><a href="#" className="brand" aria-label="FlyDollar home" onClick={() => setActive('Home')}><img src={logoUrl} alt="FlyDollar" width={828} height={180} fetchPriority="high" /></a>
         <nav aria-label="Main navigation" className="main-nav">{[{ title: 'Home', icon: Home }, { title: 'Earn', icon: CircleDollarSign }, { title: 'Offers', icon: Gift }, { title: 'Cash out', icon: Wallet }].map(({ title, icon: Icon }) => <button key={title} className={`nav-button ${active === title ? 'selected' : ''}`} aria-pressed={active === title} onClick={() => go(title)}><Icon size={19}/><span>{title}</span></button>)}</nav>
       </header>
       <section className="balance" aria-label="Your balance"><span>YOUR BALANCE</span><strong>$0.00</strong></section>
